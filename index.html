@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legacy Line Charts v63.9</title>
+    <title>Legacy Line Charts v64.1</title>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.23.10/babel.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+    <!-- v64.1: html2pdf.js removed with the Save PDF button. The button's output didn't match the
+         Print PDF layout (captured live DOM CSS, not print styles — 3 pages instead of 2, included
+         no-print controls, long names cut off). Revisit if we commit to a print-styled clone capture. -->
+
     <style>
       @font-face {
         font-family: 'JerseyM54';
@@ -164,60 +168,87 @@
         const SUBSCRIBER_MODE = true;   // Master site = false, Subscriber sites = true
         
         const EMBEDDED_CONFIG = {
-          siteId: 'holy-angels-stars',
+          siteId: 'hibbing-chisholm-bluejackets',
           teamSetup: {
-            teamName: "Academy of Holy Angels Stars",
-            logo: "https://cdn1.sportngin.com/attachments/team/3d34-220950076/HolyAngelsLogo_large_square.png",
-            colors: { primary: "#0000BA", secondary: "#E39E1D" },
+            teamName: "Hibbing/Chisholm Bluejackets",
+            logo: "https://cdn3.sportngin.com/attachments/team/d019-151710402/hibbing-chisholm-bluejackets-hockey_large_square.png",
+            colors: { primary: "#666666", secondary: "#0D358D" },
             arena: "",
             careerStats: {
-              "SILL_GEOR": {"type": "goalie", "data": {"gp": 30, "min": "1333:26", "w": 19, "l": 8, "t": 0, "so": 1, "ga": 69, "sv": 586}},
-              "CLEMENTS_JACK": {"type": "skater", "data": {"gp": 19, "g": 0, "a": 0, "pts": 0, "pim": 2, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "BROUCEK_RYAN": {"type": "skater", "data": {"gp": 1, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "PAHULA_JOEY": {"type": "skater", "data": {"gp": 1, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "STEBBINS_LEO": {"type": "skater", "data": {"gp": 77, "g": 4, "a": 7, "pts": 11, "pim": 32, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "KRENGEL_LIAM": {"type": "skater", "data": {"gp": 8, "g": 1, "a": 3, "pts": 4, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "DURAND_WYAT": {"type": "skater", "data": {"gp": 16, "g": 2, "a": 3, "pts": 5, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "VANBELLINGER_ROGA": {"type": "skater", "data": {"gp": 67, "g": 1, "a": 7, "pts": 8, "pim": 6, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "MACKENZIE_BENN": {"type": "skater", "data": {"gp": 52, "g": 11, "a": 11, "pts": 22, "pim": 16, "plusMinus": -2, "fow": 12, "fol": 8, "bs": 0}},
-              "PERRON_OLIV": {"type": "skater", "data": {"gp": 25, "g": 3, "a": 7, "pts": 10, "pim": 4, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "SWANSON_WILL": {"type": "skater", "data": {"gp": 52, "g": 7, "a": 13, "pts": 20, "pim": 24, "plusMinus": 0, "fow": 0, "fol": 1, "bs": 0}},
-              "HESTER_CAMD": {"type": "skater", "data": {"gp": 53, "g": 5, "a": 9, "pts": 14, "pim": 14, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "OLSON_ANDY": {"type": "skater", "data": {"gp": 27, "g": 1, "a": 9, "pts": 10, "pim": 12, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "HUNSAKER_CART": {"type": "skater", "data": {"gp": 54, "g": 7, "a": 15, "pts": 22, "pim": 20, "plusMinus": 1, "fow": 4, "fol": 4, "bs": 0}},
-              "MEIER_JACK": {"type": "skater", "data": {"gp": 27, "g": 2, "a": 13, "pts": 15, "pim": 12, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "BUCKLAND_OSCA": {"type": "skater", "data": {"gp": 76, "g": 15, "a": 33, "pts": 48, "pim": 26, "plusMinus": -1, "fow": 0, "fol": 0, "bs": 0}},
-              "BROWN_MADD": {"type": "skater", "data": {"gp": 27, "g": 10, "a": 9, "pts": 19, "pim": 4, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "RUSS_CHAS": {"type": "skater", "data": {"gp": 27, "g": 13, "a": 16, "pts": 29, "pim": 16, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "KASARGOD_AVI": {"type": "skater", "data": {"gp": 80, "g": 31, "a": 79, "pts": 110, "pim": 48, "plusMinus": 1, "fow": 0, "fol": 0, "bs": 0}},
-              "LECHNER_TEDD": {"type": "skater", "data": {"gp": 75, "g": 18, "a": 66, "pts": 84, "pim": 38, "plusMinus": -4, "fow": 0, "fol": 0, "bs": 0}},
-              "PERRON_GABE": {"type": "skater", "data": {"gp": 81, "g": 24, "a": 110, "pts": 134, "pim": 99, "plusMinus": 1, "fow": 0, "fol": 0, "bs": 0}},
-              "ASSAD_LINC": {"type": "skater", "data": {"gp": 80, "g": 78, "a": 83, "pts": 161, "pim": 40, "plusMinus": -1, "fow": 0, "fol": 0, "bs": 0}},
-              "CHEESEMAN_COLE": {"type": "skater", "data": {"gp": 76, "g": 82, "a": 109, "pts": 191, "pim": 48, "plusMinus": 1, "fow": 16, "fol": 10, "bs": 0}},
-              "CARIVEAU_WILL": {"type": "goalie", "data": {"gp": 6, "min": "221:00", "w": 3, "l": 0, "t": 0, "so": 0, "ga": 13, "sv": 65}},
-              "KINNEY_BRIT": {"type": "goalie", "data": {"gp": 1, "min": "51:00", "w": 1, "l": 0, "t": 0, "so": 1, "ga": 0, "sv": 7}},
-              "NELSON_JAKE": {"type": "skater", "data": {"gp": 21, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "MARSALEK_LUKE": {"type": "goalie", "data": {"gp": 50, "min": "2571:59", "w": 35, "l": 13, "t": 2, "so": 5, "ga": 122, "sv": 1362}},
-              "STEBBINS_MURR": {"type": "skater", "data": {"gp": 54, "g": 2, "a": 5, "pts": 7, "pim": 34, "plusMinus": -1, "fow": 0, "fol": 0, "bs": 0}},
-              "MISKE_BROD": {"type": "skater", "data": {"gp": 53, "g": 2, "a": 6, "pts": 8, "pim": 10, "plusMinus": -2, "fow": 0, "fol": 0, "bs": 0}},
-              "ARRO_BENN": {"type": "skater", "data": {"gp": 54, "g": 2, "a": 12, "pts": 14, "pim": 24, "plusMinus": -2, "fow": 0, "fol": 0, "bs": 0}},
-              "CLEMENTS_CHAR": {"type": "skater", "data": {"gp": 53, "g": 11, "a": 12, "pts": 23, "pim": 42, "plusMinus": -2, "fow": 0, "fol": 0, "bs": 0}},
-              "CIRESI_LOGA": {"type": "skater", "data": {"gp": 53, "g": 12, "a": 6, "pts": 18, "pim": 52, "plusMinus": 0, "fow": 6, "fol": 8, "bs": 0}},
-              "LECHNER_HENR": {"type": "skater", "data": {"gp": 54, "g": 77, "a": 93, "pts": 170, "pim": 38, "plusMinus": 0, "fow": 2, "fol": 4, "bs": 0}},
-              "KELLY_BEN": {"type": "skater", "data": {"gp": 22, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "KRENKE_TYLE": {"type": "skater", "data": {"gp": 13, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "SOUBA_JOE": {"type": "skater", "data": {"gp": 24, "g": 0, "a": 1, "pts": 1, "pim": 2, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "GARCIA_MASO": {"type": "skater", "data": {"gp": 21, "g": 1, "a": 0, "pts": 1, "pim": 2, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "HEICHERT_JACK": {"type": "skater", "data": {"gp": 27, "g": 1, "a": 1, "pts": 2, "pim": 4, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "BERG_JACK": {"type": "skater", "data": {"gp": 27, "g": 1, "a": 2, "pts": 3, "pim": 8, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
-              "HANLEY_CONN": {"type": "skater", "data": {"gp": 27, "g": 3, "a": 6, "pts": 9, "pim": 28, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}}
+              "ABATE_EVAN": {"type": "skater", "data": {"gp": 4, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "EICHORN_BRUC": {"type": "skater", "data": {"gp": 8, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "FATTICCI_OWEN": {"type": "skater", "data": {"gp": 8, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "HILL_COLT": {"type": "skater", "data": {"gp": 24, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "JERKOVICH_BREN": {"type": "skater", "data": {"gp": 9, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "FRIDER_BROD": {"type": "skater", "data": {"gp": 4, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "HUUSKO_MIKK": {"type": "skater", "data": {"gp": 27, "g": 0, "a": 0, "pts": 0, "pim": 2, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "HANEGMON_JESS": {"type": "skater", "data": {"gp": 4, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SULLIVAN_CONN": {"type": "skater", "data": {"gp": 8, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "POGORELC_LUCA": {"type": "skater", "data": {"gp": 7, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "MYERS_JACE": {"type": "skater", "data": {"gp": 5, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SANDNAS_GAVI": {"type": "skater", "data": {"gp": 7, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SKAJA_CALV": {"type": "skater", "data": {"gp": 4, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "STERZINGER_NICK": {"type": "skater", "data": {"gp": 5, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SKAJA_LOUI": {"type": "skater", "data": {"gp": 4, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "WALLI_MAC": {"type": "skater", "data": {"gp": 5, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "ROPPE_OLLI": {"type": "skater", "data": {"gp": 5, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SCOTT_RAID": {"type": "skater", "data": {"gp": 58, "g": 1, "a": 0, "pts": 1, "pim": 2, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "NICKILA_AVEN": {"type": "skater", "data": {"gp": 26, "g": 0, "a": 1, "pts": 1, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "FISHER_JULI": {"type": "skater", "data": {"gp": 20, "g": 1, "a": 1, "pts": 2, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "KOLAND_KASH": {"type": "skater", "data": {"gp": 30, "g": 2, "a": 0, "pts": 2, "pim": 4, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "LAMPHERE_GAVI": {"type": "goalie", "data": {"gp": 53, "min": "2390:39", "w": 36, "l": 10, "t": 2, "so": 4, "ga": 117, "sv": 1136}},
+              "MCDONALD_MASO": {"type": "skater", "data": {"gp": 89, "g": 3, "a": 16, "pts": 19, "pim": 12, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "KRAMPOTICH_LAND": {"type": "skater", "data": {"gp": 76, "g": 5, "a": 20, "pts": 25, "pim": 27, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "GUSTAVSSON_HUNT": {"type": "skater", "data": {"gp": 89, "g": 13, "a": 17, "pts": 30, "pim": 29, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "ELSNER_KELI": {"type": "skater", "data": {"gp": 88, "g": 37, "a": 31, "pts": 68, "pim": 74, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "VESEL_DYLA": {"type": "skater", "data": {"gp": 62, "g": 1, "a": 30, "pts": 31, "pim": 40, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "RICCIO_BLAK": {"type": "skater", "data": {"gp": 60, "g": 15, "a": 10, "pts": 25, "pim": 14, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SUNDVALL_ETHA": {"type": "skater", "data": {"gp": 90, "g": 25, "a": 57, "pts": 82, "pim": 43, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "GABARDI_JOE": {"type": "skater", "data": {"gp": 90, "g": 12, "a": 32, "pts": 44, "pim": 25, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "GALLI_BEN": {"type": "skater", "data": {"gp": 89, "g": 37, "a": 41, "pts": 78, "pim": 43, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "STRUKEL_JACK": {"type": "skater", "data": {"gp": 78, "g": 25, "a": 45, "pts": 70, "pim": 29, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "REWERTZ_WHIT": {"type": "skater", "data": {"gp": 60, "g": 33, "a": 38, "pts": 71, "pim": 2, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "HILDENBRAND_ISAI": {"type": "skater", "data": {"gp": 62, "g": 33, "a": 69, "pts": 102, "pim": 49, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SWANSON_COLE": {"type": "skater", "data": {"gp": 57, "g": 49, "a": 68, "pts": 117, "pim": 63, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SWANSON_TATE": {"type": "skater", "data": {"gp": 90, "g": 62, "a": 114, "pts": 176, "pim": 34, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "FOLSTAD_AADE": {"type": "goalie", "data": {"gp": 6, "min": "68:00", "w": 1, "l": 0, "t": 0, "so": 0, "ga": 3, "sv": 17}},
+              "BEEL_TREN": {"type": "goalie", "data": {"gp": 8, "min": "51:00", "w": 1, "l": 0, "t": 0, "so": 1, "ga": 0, "sv": 13}},
+              "URDAHL_TIMO": {"type": "goalie", "data": {"gp": 12, "min": "531:12", "w": 5, "l": 5, "t": 0, "so": 1, "ga": 38, "sv": 225}},
+              "SUNDQUIST_ANDR": {"type": "skater", "data": {"gp": 3, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "RINGHOFER_REEC": {"type": "skater", "data": {"gp": 6, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "PETERS_MAVE": {"type": "skater", "data": {"gp": 7, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "MAKI_MATT": {"type": "skater", "data": {"gp": 4, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "FISHER_TYLE": {"type": "skater", "data": {"gp": 9, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "JR_JOEL": {"type": "skater", "data": {"gp": 6, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "MENARA_KEYA": {"type": "skater", "data": {"gp": 11, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "WALLI_REX": {"type": "goalie", "data": {"gp": 34, "min": "1575:36", "w": 22, "l": 8, "t": 0, "so": 7, "ga": 67, "sv": 619}},
+              "JERKOVICH_AYDE": {"type": "skater", "data": {"gp": 55, "g": 3, "a": 2, "pts": 5, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "RAATSI_TYLE": {"type": "skater", "data": {"gp": 51, "g": 1, "a": 4, "pts": 5, "pim": 8, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "KAMPSULA_JACE": {"type": "skater", "data": {"gp": 59, "g": 24, "a": 23, "pts": 47, "pim": 66, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "ANDERSON_JON": {"type": "skater", "data": {"gp": 4, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "RUZICH_NICK": {"type": "skater", "data": {"gp": 7, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "ROCK_JASO": {"type": "skater", "data": {"gp": 3, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "DOREE_COLE": {"type": "skater", "data": {"gp": 3, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "FISHER_REES": {"type": "skater", "data": {"gp": 2, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "MURDEN_TAIT": {"type": "skater", "data": {"gp": 7, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SPARKS_KYAN": {"type": "skater", "data": {"gp": 9, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "URDAHL_JOEL": {"type": "skater", "data": {"gp": 3, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "REWERTZ_BRAY": {"type": "skater", "data": {"gp": 20, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "CONNEY_HAYD": {"type": "skater", "data": {"gp": 2, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "PERPICH_DANI": {"type": "skater", "data": {"gp": 2, "g": 0, "a": 0, "pts": 0, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "PETERSON_DAWS": {"type": "skater", "data": {"gp": 23, "g": 0, "a": 1, "pts": 1, "pim": 0, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "SCHWIEBERGER_GAVI": {"type": "skater", "data": {"gp": 26, "g": 1, "a": 0, "pts": 1, "pim": 4, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "MCCUE_BLAY": {"type": "skater", "data": {"gp": 27, "g": 3, "a": 5, "pts": 8, "pim": 58, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "GARBARDI_JACK": {"type": "skater", "data": {"gp": 28, "g": 5, "a": 4, "pts": 9, "pim": 22, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "EDMONDS_CHRI": {"type": "skater", "data": {"gp": 27, "g": 3, "a": 15, "pts": 18, "pim": 38, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}},
+              "HILDENBRAND_ISIA": {"type": "skater", "data": {"gp": 27, "g": 22, "a": 17, "pts": 39, "pim": 16, "plusMinus": 0, "fow": 0, "fol": 0, "bs": 0}}
             },
             pronunciations: {}
           },
           careerSeasonData: {
-            season1: " \nLogin\n \nCreate an Account\nSportsEngine\nskip navigation\nLegacy Hockey | Minnesota's No. 1 resource for high school hockey's past, present and future.\n\n \nTeam Search\nSearch\nThe TourneyMSHSLNewsTourney TimeSponsorshipsMore\nSubscribe\nHoly Angels\nHistory\nRegular & Postseason\n2025-26\nConference Standings\n Tri-Metro \n Holy Angels \nAcademy of Holy Angels\nHome\nRoster\nGame Schedule\nPlayer Stats\nTeam Stats\nStandings\nPhotos\nVideos\nPosts\nLeague\nDivision\nFilters\nPosition\nAll\nGoalieDefenseForward\nPlayer Stats\nSkater\n#\tName\tPos\tGrade\tGP\tG\tA\tPTS\tSOG\tSOG %\tPPG\tPPA\tSH\tSHA\tPEN\tPIM\tFOW\tFOL\tTO\tHIT\tBS\t+ / -\tGW\tAVG PTS\n1\tGeorge Sill\tG\t12\t3\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n26\tJack Clements\tD\t11\t1\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n18\tRyan Broucek\tF\t10\t1\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n39\tJoey Pahula\tF\t10\t1\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n22\tLeo Stebbins\tD\t12\t23\t0\t3\t3\t0\t0.0\t0\t0\t0\t0\t6\t12\t0\t0\t0\t0\t0\t0\t0\t0.13\n14\tLiam Krengel\tF\t10\t8\t1\t3\t4\t1\t100.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.50\n10\tWyatt Durand\tF\t10\t16\t2\t3\t5\t2\t100.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1\t0.31\n21\tRogan Vanbellinger\tF\t12\t21\t1\t4\t5\t1\t100.0\t0\t0\t0\t1\t1\t2\t0\t0\t0\t0\t0\t0\t0\t0.24\n16\tBennett MacKenzie\tF\t10\t25\t5\t1\t6\t5\t100.0\t0\t0\t0\t0\t4\t8\t0\t0\t0\t0\t0\t0\t0\t0.24\n24\tOliver Perron\tD\t10\t20\t2\t5\t7\t2\t100.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.35\n20\tWill Swanson\tF\t11\t27\t3\t5\t8\t4\t75.0\t0\t0\t0\t0\t10\t20\t0\t0\t0\t0\t0\t0\t0\t0.30\n27\tCamden Hester\tF\t10\t27\t4\t5\t9\t5\t80.0\t0\t1\t0\t0\t5\t10\t0\t0\t0\t0\t0\t0\t0\t0.33\n6\tAndy Olson\tD\t10\t27\t1\t9\t10\t1\t100.0\t0\t0\t0\t1\t6\t12\t0\t0\t0\t0\t0\t0\t0\t0.37\n15\tCarter Hunsaker\tF\t10\t27\t3\t9\t12\t3\t100.0\t0\t2\t1\t0\t4\t8\t0\t0\t0\t0\t0\t0\t1\t0.44\n5\tJackson Meier\tD\t11\t27\t2\t13\t15\t2\t100.0\t1\t2\t0\t2\t6\t12\t0\t0\t0\t0\t0\t0\t0\t0.56\n23\tOscar Buckland\tF\t11\t22\t5\t10\t15\t5\t100.0\t0\t3\t2\t0\t7\t14\t0\t0\t0\t0\t0\t0\t0\t0.68\n25\tMadden Brown\tF\t10\t27\t10\t9\t19\t11\t90.9\t2\t0\t1\t1\t2\t4\t0\t0\t0\t0\t0\t0\t1\t0.70\n11\tChase Russ\tF\t11\t27\t13\t16\t29\t13\t100.0\t4\t3\t2\t3\t8\t16\t0\t0\t0\t0\t0\t0\t1\t1.07\n7\tAvi Kasargod*\tD|F\t12\t26\t16\t19\t35\t17\t94.1\t6\t4\t0\t2\t10\t21\t0\t0\t0\t0\t0\t0\t0\t1.35\n8\tTeddy Lechner\tD\t11\t23\t7\t31\t38\t7\t100.0\t4\t7\t1\t6\t5\t10\t0\t0\t0\t0\t0\t0\t0\t1.65\n17\tGabe Perron*\tD\t12\t27\t7\t36\t43\t8\t87.5\t0\t13\t0\t0\t17\t34\t0\t0\t0\t0\t0\t0\t0\t1.59\n19\tLincoln Ayers Assad*\tF\t12\t27\t30\t31\t61\t35\t85.7\t6\t11\t4\t0\t8\t16\t0\t0\t0\t0\t0\t0\t10\t2.26\n28\tCole Cheeseman*\tF\t12\t23\t27\t38\t65\t30\t90.0\t5\t8\t2\t2\t10\t20\t0\t0\t0\t0\t0\t0\t6\t2.83\nGoalie\n#\tName\tPos\tGrade\tGP\tMIN\tW\tL\tT\tSOG\tGA\tSV\tGAA\tSV %\tSO\n33\tWill Cariveau\tG\t12\t6\t221:00\t3\t0\t0\t78\t13\t65\t3.00\t.833\t0\n1\tGeorge Sill\tG\t12\t23\t1130:40\t16\t7\t0\t573\t61\t512\t2.75\t.894\t0\n35\tBritton Kinney\tG\t11\t1\t51:00\t1\t0\t0\t7\t0\t7\t0.00\t1.000\t1\n",
-            season2: " \nLogin\n \nCreate an Account\nSportsEngine\nskip navigation\nLegacy Hockey | Minnesota's No. 1 resource for high school hockey's past, present and future.\n\n \nTeam Search\nSearch\nThe TourneyMSHSLNewsTourney TimeSponsorshipsPhotosGift ShopElite LeagueMore\nSubscribe\nHoly Angels\nHistory\nRegular & Postseason\n2024-25\nConference Standings\n Tri-Metro \n Holy Angels \nAcademy of Holy Angels\nHome\nRoster\nGame Schedule\nPlayer Stats\nTeam Stats\nStandings\nPhotos\nVideos\nPosts\nLeague\nDivision\nFilters\nPosition\nAll\nForwardDefenseGoalie\nPlayer Stats\nSkater\n#\tName\tGP\tG\tA\tPTS\tSOG\tSOG %\tPPG\tPPA\tSH\tSHA\tPEN\tPIM\tFOW\tFOL\tTO\tHIT\tBS\t+ / -\tGW\tAVG PTS\n49\tJake Nelson\t21\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n26\tJack Clements\t18\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t1\t2\t0\t0\t0\t0\t0\t0\t0\t0.00\n29\tLuke Marsalek\t2\t0\t1\t1\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.50\n21\tRogan Vanbellinger\t27\t0\t3\t3\t0\t0.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.11\n22\tLeo Stebbins\t27\t2\t1\t3\t4\t50.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.11\n24\tOliver Perron\t5\t1\t2\t3\t1\t100.0\t1\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.60\n5\tMurray Stebbins\t27\t0\t4\t4\t2\t0.0\t0\t0\t0\t1\t10\t20\t0\t0\t0\t0\t0\t-1\t0\t0.15\n10\tBrody Miske\t26\t2\t3\t5\t3\t66.7\t0\t0\t0\t0\t4\t8\t0\t0\t0\t0\t0\t-2\t0\t0.19\n27\tCamden Hester\t26\t1\t4\t5\t1\t100.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.19\n11\tBennet Arro\t27\t1\t6\t7\t1\t100.0\t0\t1\t0\t0\t8\t16\t0\t0\t0\t0\t0\t-2\t1\t0.26\n15\tCarter Hunsaker\t27\t4\t6\t10\t6\t66.7\t0\t0\t0\t0\t6\t12\t4\t4\t0\t0\t0\t1\t0\t0.37\n2\tCharlie Clements\t27\t8\t3\t11\t13\t61.5\t0\t0\t1\t0\t4\t10\t0\t0\t0\t0\t0\t-2\t1\t0.41\n13\tLogan Ciresi\t27\t6\t5\t11\t12\t50.0\t0\t0\t0\t0\t15\t38\t6\t8\t0\t0\t0\t0\t0\t0.41\n20\tWill Swanson\t25\t4\t8\t12\t8\t50.0\t0\t0\t0\t0\t2\t4\t0\t1\t0\t0\t0\t0\t0\t0.48\n16\tBennett MacKenzie\t27\t6\t10\t16\t12\t50.0\t0\t0\t0\t0\t4\t8\t12\t8\t0\t0\t0\t-2\t0\t0.59\n23\tOscar Buckland\t27\t5\t18\t23\t6\t83.3\t0\t2\t0\t0\t2\t4\t0\t0\t0\t0\t0\t-1\t1\t0.85\n8\tTeddy Lechner\t25\t5\t23\t28\t6\t83.3\t2\t3\t0\t3\t6\t12\t0\t0\t0\t0\t0\t-4\t3\t1.12\n7\tAvi Kasargod\t27\t8\t40\t48\t14\t57.1\t3\t3\t0\t1\t5\t13\t0\t0\t0\t0\t0\t1\t2\t1.78\n17\tGabe Perron\t27\t12\t45\t57\t24\t50.0\t2\t16\t0\t1\t15\t30\t0\t0\t0\t0\t0\t1\t1\t2.11\n19\tLincoln Ayers Assad\t26\t30\t27\t57\t42\t71.4\t5\t7\t1\t1\t4\t11\t0\t0\t0\t0\t0\t-1\t1\t2.19\n28\tCole Cheeseman\t26\t26\t39\t65\t39\t66.7\t6\t8\t1\t1\t3\t8\t16\t10\t0\t0\t0\t1\t3\t2.50\n6\tHenry Lechner\t27\t46\t50\t96\t64\t71.9\t8\t12\t4\t2\t6\t20\t2\t4\t0\t0\t0\t0\t9\t3.56\nGoalie\n#\tName\tGP\tMIN\tW\tL\tT\tSOG\tGA\tSV\tGAA\tSV %\tSO\n30\tGeorge Sill\t2\t102:00\t2\t0\t0\t45\t4\t41\t2.00\t.911\t0\n29\tLuke Marsalek\t25\t1289:35\t20\t4\t1\t687\t48\t639\t1.90\t.930\t3\n",
-            season3: " \nLogin\n \nCreate an Account\nSportsEngine\nskip navigation\nLegacy Hockey | Minnesota's No. 1 resource for high school hockey's past, present and future.\n\n \nTeam Search\nSearch\nThe TourneyMSHSLNewsTourney TimeSponsorshipsMore\nSubscribe\nTri-Metro\nBloomington KennedyHoly AngelsIrondaleMinneapolisSt. Paul\nRegular & Postseason\n2023-24\nConference Standings\n Tri-Metro \n Holy Angels \nAcademy of Holy Angels\nHome\nRoster\nGame Schedule\nPlayer Stats\nTeam Stats\nStandings\nPhotos\nVideos\nPosts\nLeague\nDivision\nFilters\nPosition\nAll\nForwardDefenseGoalie\nPlayer Stats\nSkater\n#\tName\tGP\tG\tA\tPTS\tSOG\tSOG %\tPPG\tPPA\tSH\tSHA\tPEN\tPIM\tFOW\tFOL\tTO\tHIT\tBS\t+ / -\tGW\tAVG PTS\n21\tRogan Vanbellinger\t19\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n36\tBen Kelly\t22\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n27\tTyler Krenke\t13\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n14\tJoe Souba\t24\t0\t1\t1\t0\t0.0\t0\t0\t0\t0\t1\t2\t0\t0\t0\t0\t0\t0\t0\t0.04\n15\tMason Garcia\t21\t1\t0\t1\t1\t100.0\t0\t0\t1\t0\t1\t2\t0\t0\t0\t0\t0\t0\t1\t0.05\n29\tLuke Marsalek\t1\t0\t1\t1\t0\t0.0\t0\t1\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1.00\n25\tJackson Heichert\t27\t1\t1\t2\t2\t50.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.07\n5\tMurray Stebbins\t27\t2\t1\t3\t5\t40.0\t0\t0\t0\t0\t7\t14\t0\t0\t0\t0\t0\t0\t0\t0.11\n10\tBrody Miske\t27\t0\t3\t3\t4\t0.0\t0\t0\t0\t0\t1\t2\t0\t0\t0\t0\t0\t0\t0\t0.11\n18\tJack Berg\t27\t1\t2\t3\t2\t50.0\t0\t0\t0\t0\t4\t8\t0\t0\t0\t0\t0\t0\t0\t0.11\n22\tLeo Stebbins\t27\t2\t3\t5\t3\t66.7\t0\t0\t0\t0\t8\t16\t0\t0\t0\t0\t0\t0\t0\t0.19\n11\tBennet Arro\t27\t1\t6\t7\t4\t25.0\t0\t0\t0\t0\t4\t8\t0\t0\t0\t0\t0\t0\t1\t0.26\n13\tLogan Ciresi\t26\t6\t1\t7\t8\t75.0\t0\t0\t0\t0\t7\t14\t0\t0\t0\t0\t0\t0\t0\t0.27\n16\tConnor Hanley\t27\t3\t6\t9\t8\t37.5\t1\t3\t0\t0\t10\t28\t0\t0\t0\t0\t0\t0\t0\t0.33\n23\tOscar Buckland\t27\t5\t5\t10\t5\t100.0\t1\t2\t0\t0\t4\t8\t0\t0\t0\t0\t0\t0\t0\t0.37\n2\tCharlie Clements\t26\t3\t9\t12\t5\t60.0\t0\t1\t0\t0\t9\t32\t0\t0\t0\t0\t0\t0\t1\t0.46\n8\tTeddy Lechner\t27\t6\t12\t18\t9\t66.7\t3\t4\t0\t1\t8\t16\t0\t0\t0\t0\t0\t0\t0\t0.67\n7\tAvi Kasargod\t27\t7\t20\t27\t12\t58.3\t1\t2\t1\t0\t7\t14\t0\t0\t0\t0\t0\t0\t0\t1.00\n17\tGabe Perron\t27\t5\t29\t34\t9\t55.6\t1\t12\t0\t0\t16\t35\t0\t0\t0\t0\t0\t0\t1\t1.26\n19\tLincoln Ayers Assad\t27\t18\t25\t43\t22\t81.8\t3\t2\t0\t0\t5\t13\t0\t0\t0\t0\t0\t0\t2\t1.59\n28\tCole Cheeseman\t27\t29\t32\t61\t37\t78.4\t9\t6\t0\t2\t6\t20\t0\t0\t0\t0\t0\t0\t6\t2.26\n6\tHenry Lechner\t27\t31\t43\t74\t41\t75.6\t4\t11\t3\t1\t9\t18\t0\t0\t0\t0\t0\t0\t4\t2.74\nGoalie\n#\tName\tGP\tMIN\tW\tL\tT\tSOG\tGA\tSV\tGAA\tSV %\tSO\n30\tGeorge Sill\t5\t100:46\t1\t1\t0\t37\t4\t33\t2.02\t.892\t1\n29\tLuke Marsalek\t25\t1282:24\t15\t9\t1\t797\t74\t723\t2.94\t.907\t2\n"
+            season1: " \nLogin\n \nCreate an Account\nSportsEngine\nskip navigation\nLegacy Hockey | Minnesota's No. 1 resource for high school hockey's past, present and future.\n\n \nTeam Search\nSearch\nThe TourneyMSHSLNewsTourney TimeSponsorshipsPhotosGift ShopElite LeagueMore\nSubscribe\nHibbing/Chisholm\nHistory\nRegular & Postseason\n2025-26\nConference Standings\n Lake Superior \n Hibbing/Chisholm \nHibbing/Chisholm\nHome\nRoster\nGame Schedule\nPlayer Stats\nTeam Stats\nStandings\nPhotos\nVideos\nPosts\nLeague\nDivision\nFilters\nPosition\nAll\nGoalieDefenseForward\nPlayer Stats\nSkater\n#\tName\tPos\tGrade\tGP\tG\tA\tPTS\tSOG\tSOG %\tPPG\tPPA\tSH\tSHA\tPEN\tPIM\tFOW\tFOL\tTO\tHIT\tBS\t+ / -\tGW\tAVG PTS\n2\tEvan Abate\tD\t10\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n9\tBruce Eichorn\tF\t10\t8\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n11\tOwen Fatticci\tF\t11\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n14\tColton Hill\tF\t11\t15\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n15\tBrennen Jerkovich\tD\t11\t5\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n16\tBrody Frider\tF\t10\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n17\tMikko Huusko\tF\t11\t10\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n23\tJesse Hanegmon\tD\t10\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n27\tConnor Sullivan\tF\t11\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n29\tLucas Pogorelc\tD\t11\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n30\tJace Myers\tF\t10\t5\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n34\tGavin Sandnas\tF\t11\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n36\tCalvin Skaja\tF\t10\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n37\tNick Sterzinger\tD\t10\t5\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n39\tLouis Skaja\tF\t10\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n40\tMac Walli\tD\t10\t5\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n41\tOllin Roppe\tF\t10\t5\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n25\tRaidyn Scott\tF\t12\t24\t1\t0\t1\t1\t100.0\t0\t0\t0\t0\t1\t2\t0\t0\t0\t0\t0\t0\t0\t0.04\n38\tAven Nickila\tD\t10\t26\t0\t1\t1\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.04\n3\tJulien Fisher\tF\t12\t20\t1\t1\t2\t1\t100.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.10\n20\tKash Koland\tF\t10\t30\t2\t0\t2\t2\t100.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.07\n31\tGavin Lamphere\tG\t12\t3\t0\t3\t3\t0\t0.0\t0\t2\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1.00\n26\tMason Mcdonald\tD\t12\t30\t1\t7\t8\t1\t100.0\t0\t0\t0\t0\t3\t6\t0\t0\t0\t0\t0\t0\t0\t0.27\n24\tLandon Krampotich\tF\t12\t31\t2\t10\t12\t2\t100.0\t0\t0\t0\t0\t8\t19\t0\t0\t0\t0\t0\t0\t1\t0.39\n18\tHunter Gustavsson\tF\t12\t30\t3\t10\t13\t3\t100.0\t0\t0\t0\t0\t6\t12\t0\t0\t0\t0\t0\t0\t1\t0.43\n19\tKelin Elsner\tF\t12\t31\t7\t9\t16\t7\t100.0\t0\t2\t0\t0\t11\t22\t0\t0\t0\t0\t0\t0\t1\t0.52\n21\tDylan Vesel\tD\t11\t31\t0\t16\t16\t0\t0.0\t0\t4\t0\t1\t11\t22\t0\t0\t0\t0\t0\t0\t0\t0.52\n13\tBlake Riccio\tF\t12\t31\t11\t9\t20\t11\t100.0\t0\t0\t0\t0\t5\t10\t0\t0\t0\t0\t0\t0\t2\t0.65\n6\tEthan Sundvall\tD\t12\t31\t8\t17\t25\t8\t100.0\t3\t2\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.81\n4\tJoe Gabardi\tF\t11\t31\t6\t20\t26\t6\t100.0\t0\t5\t1\t0\t8\t16\t0\t0\t0\t0\t0\t0\t1\t0.84\n12\tBen Galli\tF\t12\t31\t14\t13\t27\t14\t100.0\t6\t3\t1\t0\t9\t21\t0\t0\t0\t0\t0\t0\t2\t0.87\n28\tJackson Strukel\tD\t11\t29\t10\t19\t29\t10\t100.0\t3\t3\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t1\t1.00\n10\tWhitaker Rewertz\tD\t10\t31\t23\t27\t50\t23\t100.0\t7\t8\t2\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1\t1.61\n5\tIsaiah Hildenbrand\tF\t12\t31\t19\t40\t59\t19\t100.0\t2\t8\t0\t0\t10\t23\t0\t0\t0\t0\t0\t0\t5\t1.90\n22\tCole Swanson\tF\t10\t29\t29\t34\t63\t29\t100.0\t2\t8\t2\t0\t20\t40\t0\t0\t0\t0\t0\t0\t5\t2.17\n8\tTate Swanson\tF\t12\t31\t28\t43\t71\t28\t100.0\t4\t6\t0\t2\t11\t22\t0\t0\t0\t0\t0\t0\t6\t2.29\nGoalie\n#\tName\tPos\tGrade\tGP\tMIN\tW\tL\tT\tSOG\tGA\tSV\tGAA\tSV %\tSO\n1\tAaden Folstad\tG\t12\t6\t68:00\t1\t0\t0\t20\t3\t17\t2.25\t.850\t0\n31\tGavin Lamphere\tG\t12\t31\t1484:45\t24\t3\t2\t816\t66\t750\t2.27\t.919\t1\n33\tTrenton Beel\tG\t10\t8\t51:00\t1\t0\t0\t13\t0\t13\t0.00\t1.000\t1\n",
+            season2: " \nLogin\n \nCreate an Account\nSportsEngine\nskip navigation\nLegacy Hockey | Minnesota's No. 1 resource for high school hockey's past, present and future.\n\n \nTeam Search\nSearch\nThe TourneyMSHSLNewsTourney TimeSponsorshipsPhotosGift ShopElite LeagueMore\nSubscribe\nHibbing/Chisholm\nHistory\nRegular & Postseason\n2024-25\nConference Standings\n Lake Superior \n Hibbing/Chisholm \nHibbing/Chisholm\nHome\nRoster\nGame Schedule\nPlayer Stats\nTeam Stats\nStandings\nPhotos\nVideos\nPosts\nLeague\nDivision\nFilters\nPosition\nAll\nGoalieDefenseForward\nPlayer Stats\nSkater\n#\tName\tGP\tG\tA\tPTS\tSOG\tSOG %\tPPG\tPPA\tSH\tSHA\tPEN\tPIM\tFOW\tFOL\tTO\tHIT\tBS\t+ / -\tGW\tAVG PTS\n1\tTimothy Urdahl\t1\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n41\tAndrew Sundquist\t3\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n9\tReece Ringhofer\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n10\tColeton Hill\t9\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n11\tOwen Fatticci\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n15\tMaverick Peters\t7\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n16\tMatthew Maki\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n20\tTyler Fisher\t7\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n22\tJoel Urdahl Jr\t6\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n23\tKeyan Menara\t11\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n25\tRaidyn Scott\t18\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n27\tConnor Sullivan\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n29\tLucas Pogorelc\t3\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n34\tGavin Sandnas\t3\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n36\tBrennen Jerkovich\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n37\tMikko Huusko\t17\t0\t0\t0\t1\t0.0\t0\t0\t0\t0\t1\t2\t0\t0\t0\t0\t0\t0\t0\t0.00\n30\tRex Walli\t1\t0\t1\t1\t0\t0.0\t0\t1\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1.00\n31\tGavin Lamphere\t1\t0\t1\t1\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1.00\n14\tAyden Jerkovich\t28\t1\t2\t3\t1\t100.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.11\n17\tTyler Raatsi\t30\t1\t2\t3\t4\t25.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.10\n13\tBlake Riccio\t29\t4\t1\t5\t7\t57.1\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.17\n26\tMason McDonald\t31\t0\t7\t7\t0\t0.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.23\n4\tJoey Gabardi\t31\t3\t6\t9\t4\t75.0\t1\t0\t0\t0\t1\t2\t0\t0\t0\t0\t0\t0\t0\t0.29\n18\tHunter Gustavsson\t31\t6\t5\t11\t8\t75.0\t0\t0\t0\t1\t4\t13\t0\t0\t0\t0\t0\t0\t0\t0.35\n28\tJackson Strukel\t21\t4\t7\t11\t7\t57.1\t0\t1\t0\t0\t6\t12\t0\t0\t0\t0\t0\t0\t0\t0.52\n24\tLandon Krampotich\t31\t3\t9\t12\t3\t100.0\t0\t0\t0\t0\t4\t8\t0\t0\t0\t0\t0\t0\t1\t0.39\n21\tDylan Vesel\t31\t1\t14\t15\t1\t100.0\t1\t1\t0\t0\t7\t18\t0\t0\t0\t0\t0\t0\t0\t0.48\n19\tKelin Elsner\t29\t10\t6\t16\t12\t83.3\t5\t0\t0\t0\t13\t34\t0\t0\t0\t0\t0\t0\t2\t0.55\n40\tWhitaker Rewertz\t29\t10\t11\t21\t12\t83.3\t0\t2\t0\t1\t1\t2\t0\t0\t0\t0\t0\t0\t2\t0.72\n3\tJace Kampsula\t31\t19\t16\t35\t25\t76.0\t3\t0\t0\t0\t18\t44\t0\t0\t0\t0\t0\t0\t3\t1.13\n12\tBenny Galli\t30\t15\t20\t35\t18\t83.3\t1\t4\t0\t0\t5\t10\t0\t0\t0\t0\t0\t0\t3\t1.17\n6\tEthan Sundvall\t31\t12\t29\t41\t13\t92.3\t4\t14\t0\t0\t12\t27\t0\t0\t0\t0\t0\t0\t2\t1.32\n5\tIsaiah Hildenbrand\t31\t14\t29\t43\t16\t87.5\t4\t8\t0\t0\t9\t26\t0\t0\t0\t0\t0\t0\t3\t1.39\n2\tCole Swanson\t28\t20\t34\t54\t22\t90.9\t6\t9\t0\t0\t10\t23\t0\t0\t0\t0\t0\t0\t3\t1.93\n8\tTate Swanson\t31\t22\t42\t64\t23\t95.7\t4\t15\t1\t0\t4\t8\t0\t0\t0\t0\t0\t0\t1\t2.06\nGoalie\n#\tName\tGP\tMIN\tW\tL\tT\tSOG\tGA\tSV\tGAA\tSV %\tSO\n1\tTimothy Urdahl\t4\t158:14\t2\t1\t0\t74\t11\t63\t3.55\t.851\t0\n31\tGavin Lamphere\t9\t308:18\t4\t3\t0\t118\t16\t102\t2.65\t.864\t2\n30\tRex Walli\t23\t1116:36\t14\t7\t0\t507\t55\t452\t2.51\t.892\t4\n",
+            season3: " \nLogin\n \nCreate an Account\nSportsEngine\nskip navigation\nLegacy Hockey | Minnesota's No. 1 resource for high school hockey's past, present and future.\n\n \nTeam Search\nSearch\nThe TourneyMSHSLNewsTourney TimeSponsorshipsPhotosGift ShopElite LeagueMore\nSubscribe\nLake Superior\nCloquet/Esko/CarltonDuluth DenfeldDuluth MarshallHermantownProctorGrand RapidsHibbing/Chisholm\nRegular & Postseason\n2023-24\nConference Standings\n Lake Superior \n Hibbing/Chisholm \nHibbing/Chisholm\nHome\nRoster\nGame Schedule\nPlayer Stats\nTeam Stats\nStandings\nPhotos\nVideos\nPosts\nLeague\nDivision\nFilters\nPosition\nAll\nGoalieForwardDefense\nPlayer Stats\nSkater\n#\tName\tGP\tG\tA\tPTS\tSOG\tSOG %\tPPG\tPPA\tSH\tSHA\tPEN\tPIM\tFOW\tFOL\tTO\tHIT\tBS\t+ / -\tGW\tAVG PTS\n11\tJon Anderson\t4\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n12\tNick Ruzich\t7\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n13\tJason Rock\t3\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n15\tCole Doree\t3\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n21\tReese Fisher\t2\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n22\tTaite Murden\t7\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n25\tRaidyn Scott\t16\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n27\tKyan Sparks\t9\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n33\tReece Ringhofer\t2\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n34\tJoel Urdahl\t3\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n36\tBrayden Rewertz\t20\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n37\tHayden Conney\t2\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n38\tTyler Fisher\t2\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n39\tDaniel Perpich\t2\t0\t0\t0\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.00\n6\tDawson Peterson\t23\t0\t1\t1\t0\t0.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.04\n23\tGavin Schwieberger\t26\t1\t0\t1\t1\t100.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t1\t0.04\n24\tLandon Krampotich\t14\t0\t1\t1\t0\t0.0\t0\t1\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.07\n32\tRex Walli\t1\t0\t1\t1\t0\t0.0\t0\t1\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1.00\n17\tTyler Raatsi\t21\t0\t2\t2\t0\t0.0\t0\t0\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.10\n18\tAyden Jerkovich\t27\t2\t0\t2\t2\t100.0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0.07\n26\tMason McDonald\t28\t2\t2\t4\t2\t100.0\t0\t0\t0\t0\t1\t2\t0\t0\t0\t0\t0\t0\t1\t0.14\n20\tHunter Gustavsson\t28\t4\t2\t6\t4\t100.0\t0\t1\t0\t0\t2\t4\t0\t0\t0\t0\t0\t0\t0\t0.21\n9\tBlaydon McCue\t27\t3\t5\t8\t3\t100.0\t1\t1\t0\t0\t22\t58\t0\t0\t0\t0\t0\t0\t0\t0.30\n4\tJack Garbardi\t28\t5\t4\t9\t5\t100.0\t1\t1\t0\t0\t11\t22\t0\t0\t0\t0\t0\t0\t3\t0.32\n29\tJoey Gabardi\t28\t3\t6\t9\t3\t100.0\t1\t1\t0\t0\t2\t7\t0\t0\t0\t0\t0\t0\t0\t0.32\n3\tJace Kampsula\t28\t5\t7\t12\t5\t100.0\t0\t1\t1\t0\t11\t22\t0\t0\t0\t0\t0\t0\t2\t0.43\n2\tBenny Galli\t28\t8\t8\t16\t8\t100.0\t3\t3\t0\t1\t6\t12\t0\t0\t0\t0\t0\t0\t0\t0.57\n16\tEthan Sundvall\t28\t5\t11\t16\t5\t100.0\t0\t1\t2\t0\t6\t12\t0\t0\t0\t0\t0\t0\t0\t0.57\n10\tChristian Edmonds\t27\t3\t15\t18\t3\t100.0\t2\t1\t0\t0\t19\t38\t0\t0\t0\t0\t0\t0\t0\t0.67\n28\tJackson Strukel\t28\t11\t19\t30\t11\t100.0\t4\t7\t1\t0\t5\t13\t0\t0\t0\t0\t0\t0\t2\t1.07\n19\tKelin Elsner\t28\t20\t16\t36\t20\t100.0\t2\t1\t2\t0\t9\t18\t0\t0\t0\t0\t0\t0\t3\t1.29\n5\tIsiah Hildenbrand\t27\t22\t17\t39\t22\t100.0\t3\t4\t0\t0\t8\t16\t0\t0\t0\t0\t0\t0\t3\t1.44\n8\tTate Swanson\t28\t12\t29\t41\t12\t100.0\t2\t6\t1\t1\t2\t4\t0\t0\t0\t0\t0\t0\t4\t1.46\nGoalie\n#\tName\tGP\tMIN\tW\tL\tT\tSOG\tGA\tSV\tGAA\tSV %\tSO\n1\tTim Urdahl\t8\t372:58\t3\t4\t0\t189\t27\t162\t3.69\t.857\t1\n31\tGavin Lamphere\t13\t597:36\t8\t4\t0\t319\t35\t284\t2.99\t.890\t1\n32\tRex Walli\t11\t459:00\t8\t1\t0\t179\t12\t167\t1.33\t.933\t3\n"
           }
         };
         /* Example for subscriber site:
@@ -506,9 +537,13 @@
           return rows;
         };
 
-        // Convert sheet rows (School, Mascot, Primary Color, Secondary Color, Logo URL) into the
-        // same shape as the baked-in MSHSL_TEAMS object: { 'name nickname': { name, nickname, logo, primaryColor, secondaryColor } }.
+        // Convert sheet rows (School, Mascot, Primary Color, Secondary Color, Logo URL, Arena) into the
+        // same shape as the baked-in MSHSL_TEAMS object: { 'name nickname': { name, nickname, logo, primaryColor, secondaryColor, arena } }.
         // Skips the header row and any blank rows. Trims every cell. Returns {} on obviously broken input.
+        //
+        // v64.0: column F ('Arena') added. Used as a fallback tier in getAutoVenue when the home team
+        // of a card can't be found via a paste. Empty cells are stored as '' and treated as "not known"
+        // by the venue resolver. Format expected: "Arena Name, City" to match myTeamSetup.arena convention.
         const csvToTeamsDb = (csvText) => {
           const rows = parseCsv(csvText);
           if (rows.length < 2) return {};
@@ -521,8 +556,9 @@
             const primary = (row[2] || '').trim() || '#000000';
             const secondary = (row[3] || '').trim() || '#000000';
             const logo = (row[4] || '').trim();
+            const arena = (row[5] || '').trim();  // v64.0: column F
             const key = `${school} ${mascot}`.trim().toLowerCase();
-            result[key] = { name: school, nickname: mascot, logo, primaryColor: primary, secondaryColor: secondary };
+            result[key] = { name: school, nickname: mascot, logo, primaryColor: primary, secondaryColor: secondary, arena };
           }
           return result;
         };
@@ -707,6 +743,31 @@
         // Get sorted list of teams for dropdown
         const getTeamList = () => {
           return Object.values(MSHSL_TEAMS).sort((a, b) => a.name.localeCompare(b.name));
+        };
+
+        // v64.0: module-scope VenueField. Previously defined inside HockeyLinesChart, which gave it
+        // a NEW component identity on every parent re-render — React responded by destroying and
+        // rebuilding the <input>, which blew away focus on every keystroke (the "re-click per letter
+        // + spacebar scrolls page" bug). Hoisted here so React sees it as the same component and
+        // just updates the input's value in place. State hooks pass through as props.
+        const VenueField = ({ overrideKey, autoFill, style, venueOverrides, setVenueOverrides }) => {
+          const override = venueOverrides[overrideKey] || '';
+          const printed  = override || autoFill || '';
+          const baseStyle = { fontStyle: 'italic', padding: 0, outline: 'none', ...style };
+          return (
+            <>
+              <input
+                type="text"
+                className="no-print w-full border-0 bg-transparent text-center placeholder-print-hide"
+                style={baseStyle}
+                value={override}
+                placeholder={autoFill || 'Enter venue'}
+                onChange={(e) => setVenueOverrides(prev => ({ ...prev, [overrideKey]: e.target.value }))}
+                title={override ? 'Coach override — clear the field to show the auto-filled arena again.' : 'Click and type to override the auto-filled arena.'}
+              />
+              {printed && <div className="print-only" style={baseStyle}>{printed}</div>}
+            </>
+          );
         };
         // ============================================================
 
@@ -981,6 +1042,19 @@
             };
           });
 
+          // v64.1: per-slot "unsynced local" markers. True means this slot's local image is too big
+          // for the Google Sheet even after the full compression ladder — kept in localStorage only,
+          // and hydration must skip it so a later reload doesn't lose the local copy to a stale sheet
+          // value. Persisted to localStorage so the marker survives reloads. Cleared on successful
+          // sync and on × (explicit clear).
+          const [unsyncedDiagramSlots, setUnsyncedDiagramSlots] = useState(() => {
+            try {
+              const saved = localStorage.getItem('hockey-scout-unsynced-diagrams');
+              if (saved) return JSON.parse(saved);
+            } catch {}
+            return { image1: false, image2: false, image3: false, image4: false };
+          });
+
           const [showSetup, setShowSetup] = useState(false);
           const [showCareerStats, setShowCareerStats] = useState(false);
           const [showPronunciations, setShowPronunciations] = useState(false);
@@ -1073,6 +1147,7 @@
           const [showShareModal, setShowShareModal] = useState(false);
           const [shareImageData, setShareImageData] = useState(null);
           const [shareGenerating, setShareGenerating] = useState(false);
+          // v64.1: Save PDF button removed (see <script> block near top for rationale)
           // v61: inline Share Social banner — replaces jarring alert() calls that fired after window.open
           const [shareBanner, setShareBanner] = useState(null); // { kind: 'ok'|'warn', text: string } | null
           // v61.3: capability flag for the mobile Web Share API path. Only true on devices whose browser
@@ -1356,6 +1431,12 @@
             }
           }, [diagramImages]);
 
+          // v64.1: persist unsynced-diagram markers so they survive reloads (the whole point of the
+          // feature is that a locally-held image with no sheet copy doesn't get wiped on reload).
+          useEffect(() => {
+            try { localStorage.setItem('hockey-scout-unsynced-diagrams', JSON.stringify(unsyncedDiagramSlots)); } catch {}
+          }, [unsyncedDiagramSlots]);
+
           // Save stat toggle preferences to localStorage
           useEffect(() => {
             try { localStorage.setItem('llc-show-plusminus', JSON.stringify(showPlusMinus)); } catch {}
@@ -1588,6 +1669,62 @@
                 if (typeof d.myArena === 'string') {
                   setMyTeamSetup(prev => ({ ...prev, arena: d.myArena }));
                 }
+                // v64.0: hydrate statToggles — admin or coach changes on one device propagate on reload.
+                if (d.statToggles && typeof d.statToggles === 'object') {
+                  if (typeof d.statToggles.showPlusMinus    === 'boolean') setShowPlusMinus(d.statToggles.showPlusMinus);
+                  if (typeof d.statToggles.showFaceoffs     === 'boolean') setShowFaceoffs(d.statToggles.showFaceoffs);
+                  if (typeof d.statToggles.showBlockedShots === 'boolean') setShowBlockedShots(d.statToggles.showBlockedShots);
+                  if (typeof d.statToggles.showPIM          === 'boolean') setShowPIM(d.statToggles.showPIM);
+                }
+                // v64.1: hydrate page 2 diagrams — Choice 1 two-tier rule, per slot:
+                //   (a) If this slot is marked unsynced-local → SKIP (local image too big for sheet;
+                //       preserve the uploader's copy; a stale null in the sheet would wipe it).
+                //   (b) If sheet key absent → SKIP (slot was never written; nothing to apply).
+                //   (c) If sheet value is null (explicit clear from another device) → APPLY null
+                //       (cross-device clears propagate).
+                //   (d) If sheet has an image AND local has no image → APPLY sheet (new device sees
+                //       the shared compressed copy).
+                //   (e) If sheet has an image AND local has an image → KEEP LOCAL (two-tier: the
+                //       uploader's high-quality Tier 1 copy wins over the sheet's compressed copy).
+                //
+                // Note on (e): this means cross-device UPDATES (A uploads newImage, B had oldImage)
+                // don't automatically propagate to B's local; B has to × first then reload. This is
+                // the trade-off Gerrit explicitly chose to keep the uploader-quality story intact.
+                // Cross-device CLEARS still work because they go through branch (c).
+                {
+                  const diagramPatch = {};
+                  // Snapshot the pre-hydration local image state (cannot read from state since set
+                  // calls are batched — we read the current render's snapshot via diagramImages).
+                  const localImgs = {
+                    image1: diagramImages.image1, image2: diagramImages.image2,
+                    image3: diagramImages.image3, image4: diagramImages.image4
+                  };
+                  const applySlot = (slotKey, syncKey) => {
+                    if (unsyncedDiagramSlots[slotKey]) return;            // (a)
+                    if (!(syncKey in d))                 return;            // (b)
+                    const sheetVal = d[syncKey];
+                    if (sheetVal === null) {                                // (c)
+                      diagramPatch[slotKey] = null;
+                      return;
+                    }
+                    if (!localImgs[slotKey])  diagramPatch[slotKey] = sheetVal;  // (d)
+                    // else (e): keep local — don't touch diagramPatch[slotKey]
+                  };
+                  applySlot('image1', 'page2Diagram1');
+                  applySlot('image2', 'page2Diagram2');
+                  applySlot('image3', 'page2Diagram3');
+                  applySlot('image4', 'page2Diagram4');
+                  if (d.page2DiagramMeta && typeof d.page2DiagramMeta === 'object') {
+                    if (typeof d.page2DiagramMeta.layout === 'string') diagramPatch.layout = d.page2DiagramMeta.layout;
+                    if (typeof d.page2DiagramMeta.notes1 === 'string') diagramPatch.notes1 = d.page2DiagramMeta.notes1;
+                    if (typeof d.page2DiagramMeta.notes2 === 'string') diagramPatch.notes2 = d.page2DiagramMeta.notes2;
+                    if (typeof d.page2DiagramMeta.notes3 === 'string') diagramPatch.notes3 = d.page2DiagramMeta.notes3;
+                    if (typeof d.page2DiagramMeta.notes4 === 'string') diagramPatch.notes4 = d.page2DiagramMeta.notes4;
+                  }
+                  if (Object.keys(diagramPatch).length > 0) {
+                    setDiagramImages(prev => ({ ...prev, ...diagramPatch }));
+                  }
+                }
                 console.log(`🔽 Live hydration applied for "${liveSlug}" — sections:`, Object.keys(d).filter(k => !k.startsWith('_')));
               } catch (e) {
                 console.warn('⚠️ Live hydration failed — using localStorage mirror:', e && e.message);
@@ -1680,6 +1817,107 @@
               scheduleSync('myArena', myTeamSetup.arena);
             }
           }, [myTeamSetup?.arena, scheduleSync]);
+
+          // (11) v64.0: statToggles — stat display preferences (+/-, faceoffs, blocked shots, PIM).
+          // Synced so admin changes made on one device propagate to the coach's primary browser on next
+          // load. Last-write-wins — coach's own browser can still toggle locally and overwrite.
+          useEffect(() => {
+            scheduleSync('statToggles', {
+              showPlusMinus:    !!showPlusMinus,
+              showFaceoffs:     !!showFaceoffs,
+              showBlockedShots: !!showBlockedShots,
+              showPIM:          !!showPIM
+            });
+          }, [showPlusMinus, showFaceoffs, showBlockedShots, showPIM, scheduleSync]);
+
+          // (12-15) v64.1: page 2 diagram images — two-tier sync. localStorage always holds the
+          // Tier 1 "uploader quality" version (what's displayed on this browser); the sheet gets a
+          // progressively-compressed copy that fits under the 45K cell limit. If the compression
+          // ladder runs out of tiers, the slot is marked unsynced-local so hydration preserves the
+          // local image on reload instead of applying a stale null from the sheet (Problem 1 from
+          // the v64.0 subscriber review).
+          const syncDiagramSlot = React.useCallback(async (slotKey, syncKey, dataUrl) => {
+            if (!dataUrl) {
+              // Explicit clear: sync null and lift any stale unsynced marker.
+              scheduleSync(syncKey, null);
+              setUnsyncedDiagramSlots(prev => prev[slotKey] ? { ...prev, [slotKey]: false } : prev);
+              return;
+            }
+            const fitted = await compressBase64ForSync(dataUrl, 30000);
+            if (fitted === null) {
+              // Even smallest tier didn't fit — mark local-only, DON'T write null (would wipe sheet
+              // copy a prior successful sync may have left) and DON'T call scheduleSync at all so
+              // we leave whatever was in the sheet before alone.
+              console.warn(`⚠️ ${syncKey}: too large for sheet even at smallest compression — kept local-only.`);
+              setUnsyncedDiagramSlots(prev => prev[slotKey] ? prev : { ...prev, [slotKey]: true });
+              return;
+            }
+            scheduleSync(syncKey, fitted);
+            setUnsyncedDiagramSlots(prev => prev[slotKey] ? { ...prev, [slotKey]: false } : prev);
+          }, [scheduleSync]);
+
+          useEffect(() => { syncDiagramSlot('image1', 'page2Diagram1', diagramImages.image1); }, [diagramImages.image1, syncDiagramSlot]);
+          useEffect(() => { syncDiagramSlot('image2', 'page2Diagram2', diagramImages.image2); }, [diagramImages.image2, syncDiagramSlot]);
+          useEffect(() => { syncDiagramSlot('image3', 'page2Diagram3', diagramImages.image3); }, [diagramImages.image3, syncDiagramSlot]);
+          useEffect(() => { syncDiagramSlot('image4', 'page2Diagram4', diagramImages.image4); }, [diagramImages.image4, syncDiagramSlot]);
+
+          // (16) v64.0: page 2 diagram meta — notes and the chosen layout. Small text payload; fits
+          // easily in one cell. Carries notes1..4 plus layout so a coach switching devices gets both
+          // their annotations AND their preferred grid arrangement back.
+          useEffect(() => {
+            scheduleSync('page2DiagramMeta', {
+              layout: diagramImages.layout || '3uneven',
+              notes1: diagramImages.notes1 || '',
+              notes2: diagramImages.notes2 || '',
+              notes3: diagramImages.notes3 || '',
+              notes4: diagramImages.notes4 || ''
+            });
+          }, [diagramImages.layout, diagramImages.notes1, diagramImages.notes2, diagramImages.notes3, diagramImages.notes4, scheduleSync]);
+
+          // v64.1: progressive compression ladder for the Google Sheet copy of a diagram.
+          // Takes a base64 data URL (the "Tier 1" version already in localStorage) and re-compresses
+          // it through tiers until the output fits under `maxBytes`. Returns the fitted data URL, or
+          // null if even the smallest tier doesn't fit (caller then marks the slot as unsynced-local).
+          //
+          // The TIERS table: each entry is a (max dimension, JPEG quality) pair that gets more
+          // aggressive. Most real diagrams exported from the 3rd-party tool land at Tier 1. Dense
+          // raw photos (e.g. a photo of a printed play sheet) may need Tier 3 or 4 to fit.
+          //
+          // Called by the four page2DiagramN sync useEffects; the display state keeps the high-quality
+          // Tier 1 version so the uploader always sees crisp output on their own browser.
+          const compressBase64ForSync = (dataUrl, maxBytes = 30000) => {
+            return new Promise((resolve) => {
+              if (!dataUrl || typeof dataUrl !== 'string') { resolve(null); return; }
+              const img = new Image();
+              img.onload = () => {
+                const tiers = [
+                  { maxW: 800, maxH: 800, q: 0.70 },
+                  { maxW: 600, maxH: 600, q: 0.60 },
+                  { maxW: 400, maxH: 400, q: 0.50 },
+                  { maxW: 300, maxH: 300, q: 0.40 }
+                ];
+                for (const tier of tiers) {
+                  try {
+                    let w = img.width, h = img.height;
+                    if (w > tier.maxW) { h = h * tier.maxW / w; w = tier.maxW; }
+                    if (h > tier.maxH) { w = w * tier.maxH / h; h = tier.maxH; }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(w);
+                    canvas.height = Math.round(h);
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const out = canvas.toDataURL('image/jpeg', tier.q);
+                    if (out.length <= maxBytes) { resolve(out); return; }
+                  } catch (err) { /* try next tier */ }
+                }
+                resolve(null);
+              };
+              img.onerror = () => resolve(null);
+              img.src = dataUrl;
+            });
+          };
 
           // Compress image before storing in localStorage
           const compressImage = (file, maxWidth = 800, maxHeight = 800, quality = 0.7, fillWhiteBackground = false) => {
@@ -4264,7 +4502,7 @@
           const myStat  = (fn) => myTeamIsGame1  ? '' : fn();
           const oppStat = (fn) => oppTeamIsGame1 ? '' : fn();
 
-          // v63.8: auto-fill venue resolver. Returns the best known home arena for a game card.
+          // v64.0: auto-fill venue resolver. Returns the best known home arena for a game card.
           //
           //   game.isHome (currentGame, nextGame) or game.wasHome (lastGame) tells us which side was home.
           //   side === 'my':   the card is on myTeam's side of the chart (its last/next/current game).
@@ -4272,9 +4510,13 @@
           //
           // v63.8 FIX vs v63.7: on my-side AWAY cards, only use opponentData.arena when THAT CARD'S
           // opponent is the currently-scouted opponent — otherwise last/next away games against other
-          // teams would wrongly show tonight's opponent's arena. For non-matching away games there's no
-          // stored arena, so we fall through to .location (Legacy Hockey's heuristic line — tournament
-          // name, neutral site, etc.). The coach can override any card with VenueField.
+          // teams would wrongly show tonight's opponent's arena.
+          //
+          // v64.0 NEW: added tier 4 (MSHSL_TEAMS DB arena from column F). This covers the gap when a
+          // card's home team isn't the currently-scouted opponent AND we don't have a paste for them —
+          // the DB entry (synced hourly from the published Google Sheet) now carries an arena string.
+          // Fallback order: coach override > tier 2 (paste source) > tier 3 (paste source) > tier 4
+          // (DB) > tier 5 (Legacy Hockey's parsed .location) > null.
           //
           // Return value is used BOTH as the input placeholder (screen) and as the print-only display
           // text when the override is blank — so if this is null, the card prints nothing.
@@ -4298,34 +4540,27 @@
               }
             } else { // 'opp'
               if (home === true && opponentData.arena) return opponentData.arena;
-              // home === false: opponent's opponent's arena — not stored anywhere, fall through
+              // home === false: opponent's opponent's arena — fall through to DB lookup
             }
-            // Fallback to Legacy Hockey's parsed .location (tournament name, neutral site, or blank)
-            return game.location || null;
-          };
 
-          // v63.8: inline-editable venue field for a game card. Override wins if set; else the auto-fill
-          // arena shows as placeholder (visible on screen, hidden on print via .placeholder-print-hide).
-          // On print, if either override OR auto-fill is set, a .print-only div renders the text.
-          // The input is .no-print so the PDF cleanly shows the resolved text with no form chrome.
-          const VenueField = ({ overrideKey, autoFill, style }) => {
-            const override = venueOverrides[overrideKey] || '';
-            const printed  = override || autoFill || '';
-            const baseStyle = { fontStyle: 'italic', padding: 0, outline: 'none', ...style };
-            return (
-              <>
-                <input
-                  type="text"
-                  className="no-print w-full border-0 bg-transparent text-center placeholder-print-hide"
-                  style={baseStyle}
-                  value={override}
-                  placeholder={autoFill || 'Enter venue'}
-                  onChange={(e) => setVenueOverrides(prev => ({ ...prev, [overrideKey]: e.target.value }))}
-                  title={override ? 'Coach override — clear the field to show the auto-filled arena again.' : 'Click and type to override the auto-filled arena.'}
-                />
-                {printed && <div className="print-only" style={baseStyle}>{printed}</div>}
-              </>
-            );
+            // v64.0 tier 4: MSHSL_TEAMS DB arena lookup by the card's home team.
+            // For my-side cards, home team = my team (home === true) OR opponent (home === false).
+            // For opp-side cards, home team = opponent (home === true) OR their opponent (home === false).
+            let homeTeamName = null;
+            if (side === 'my') {
+              if (home === true)  homeTeamName = myTeamSetup.teamName;
+              if (home === false) homeTeamName = game.opponent;
+            } else { // 'opp'
+              if (home === true)  homeTeamName = opponentData.teamName;
+              if (home === false) homeTeamName = game.opponent;
+            }
+            if (homeTeamName) {
+              const dbEntry = lookupTeam(homeTeamName);
+              if (dbEntry && dbEntry.arena) return dbEntry.arena;
+            }
+
+            // Final fallback: Legacy Hockey's parsed .location (tournament name, neutral site, or blank)
+            return game.location || null;
           };
 
           // Main Render
@@ -5450,6 +5685,8 @@
                         </>
                       )}
                     </div>
+                    {/* v64.1: Print PDF + ⓘ help tooltip. Save PDF removed — html2pdf output didn't
+                        match the print layout. The ⓘ keeps the "how to save as PDF" education piece. */}
                     <button onClick={() => {
                       const originalTitle = document.title;
                       try {
@@ -5463,18 +5700,23 @@
                         const dd = String(today.getDate()).padStart(2, '0');
                         const yyyy = today.getFullYear();
                         document.title = `LLC ${myTeam} vs ${opp} Game ${gameNum} ${mm}-${dd}-${yyyy}`;
-                      } catch(e) {
-                        console.error('Error setting print title:', e);
-                      }
+                      } catch(e) { console.error('Error setting print title:', e); }
                       window.print();
                       setTimeout(() => { document.title = originalTitle; }, 1000);
-                    }} className="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 flex items-center gap-1 font-semibold" style={{ lineHeight: '1.1' }}>
+                    }} className="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 flex items-center gap-1 font-semibold" style={{ lineHeight: '1.1' }}
+                       title="Opens your browser's print dialog. To save instead of print, set Destination → 'Save as PDF' and click Save.">
                       <Printer size={16} />
                       <div className="flex flex-col items-start" style={{ fontSize: '10px' }}>
                         <span>PDF</span>
                         <span>Print</span>
                       </div>
                     </button>
+                    {/* v64.1: ⓘ help tip on how to save as PDF from the print dialog */}
+                    <span
+                      className="no-print inline-flex items-center justify-center text-white font-bold cursor-help select-none"
+                      style={{ fontSize: '11px', background: '#374151', width: '18px', height: '18px', borderRadius: '50%', lineHeight: 1 }}
+                      title="Print PDF opens your browser's print dialog. To save a PDF instead of printing: set Destination to 'Save as PDF' and click Save."
+                    >i</span>
                     <button onClick={() => { setShareImageData(null); setShareBanner(null); setShowShareModal(true); }} className="bg-sky-500 text-white px-3 py-1 rounded hover:bg-sky-600 flex items-center gap-1 font-semibold" style={{ lineHeight: '1.1' }}>
                       <Share size={16} />
                       <div className="flex flex-col items-start" style={{ fontSize: '10px' }}>
@@ -5549,6 +5791,8 @@
                             overrideKey="myLast"
                             autoFill={getAutoVenue(myTeamData.lastGame, 'my')}
                             style={{ fontSize: 'clamp(7px, 0.8vw, 9px)', color: leftGameTextColor }}
+                            venueOverrides={venueOverrides}
+                            setVenueOverrides={setVenueOverrides}
                           />
                         </>
                       ) : (
@@ -5570,6 +5814,8 @@
                             overrideKey="myNext"
                             autoFill={getAutoVenue(myTeamData.nextGame, 'my')}
                             style={{ fontSize: 'clamp(7px, 0.8vw, 9px)', color: leftGameTextColor }}
+                            venueOverrides={venueOverrides}
+                            setVenueOverrides={setVenueOverrides}
                           />
                         </>
                       ) : (
@@ -5658,6 +5904,8 @@
                         overrideKey="myCurrent"
                         autoFill={getAutoVenue(myTeamData.currentGame, 'my')}
                         style={{ fontSize: 'clamp(8px, 0.9vw, 10px)', color: '#000000' }}
+                        venueOverrides={venueOverrides}
+                        setVenueOverrides={setVenueOverrides}
                       />
                     </div>
                   </div>
@@ -5726,6 +5974,8 @@
                             overrideKey="oppLast"
                             autoFill={getAutoVenue(opponentData.lastGame, 'opp')}
                             style={{ fontSize: 'clamp(7px, 0.8vw, 9px)', color: rightGameTextColor }}
+                            venueOverrides={venueOverrides}
+                            setVenueOverrides={setVenueOverrides}
                           />
                         </>
                       ) : (
@@ -5747,6 +5997,8 @@
                             overrideKey="oppNext"
                             autoFill={getAutoVenue(opponentData.nextGame, 'opp')}
                             style={{ fontSize: 'clamp(7px, 0.8vw, 9px)', color: rightGameTextColor }}
+                            venueOverrides={venueOverrides}
+                            setVenueOverrides={setVenueOverrides}
                           />
                         </>
                       ) : (
@@ -6598,6 +6850,7 @@
                   const DiagramCol = ({ imgKey, noteKey, width }) => {
                     const img = diagramImages[imgKey];
                     const note = diagramImages[noteKey] || '';
+                    const isUnsynced = !!unsyncedDiagramSlots[imgKey];  // v64.1
                     return (
                       <div style={{ width, position: 'relative', display: 'flex', flexDirection: 'column', minHeight: 0, flexShrink: 0 }}>
                         {img ? (
@@ -6607,6 +6860,22 @@
                               onClick={() => setDiagramImages({...diagramImages, [imgKey]: null})}
                               className="no-print absolute top-0 right-0 bg-red-500 text-white text-xs px-2 py-1 rounded hover:bg-red-600"
                             >×</button>
+                            {/* v64.1: visible marker when this slot is local-only (image too big to sync). */}
+                            {isUnsynced && (
+                              <div
+                                className="no-print absolute bottom-0 left-0 text-white font-semibold"
+                                style={{
+                                  fontSize: '9px',
+                                  background: 'rgba(234, 88, 12, 0.92)',  // amber-600 with alpha
+                                  padding: '2px 6px',
+                                  borderTopRightRadius: '4px',
+                                  letterSpacing: '0.02em'
+                                }}
+                                title="This diagram is too large to sync to the Google Sheet — it lives on this browser only. Other devices won't see it."
+                              >
+                                ☁ Local only
+                              </div>
+                            )}
                           </div>
                         ) : (
                           <div className="flex-1 flex flex-col bg-gray-50 rounded p-1 no-print">
